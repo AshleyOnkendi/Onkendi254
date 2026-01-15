@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | ONKENDI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .brand-font { font-family: 'Playfair Display', serif; }
+        .gold-text { color: #D4AF37; }
+    </style>
+</head>
+<body class="bg-black flex items-center justify-center h-screen px-4">
+
+    <div class="bg-white p-10 rounded-lg shadow-2xl w-full max-w-md">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold brand-font">ONKENDI</h1>
+            <p class="text-gray-500 text-sm uppercase tracking-widest">Admin Portal</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-xs font-bold uppercase mb-2">Email Address</label>
+                <input type="email" id="email" required class="w-full p-3 border border-gray-300 rounded focus:border-black outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-bold uppercase mb-2">Password</label>
+                <input type="password" id="password" required class="w-full p-3 border border-gray-300 rounded focus:border-black outline-none">
+            </div>
+            <button type="submit" class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-gray-800 transition">
+                Sign In
+            </button>
+        </form>
+        <p id="errorMessage" class="text-red-500 text-sm mt-4 text-center hidden"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://abzcabiqdkmfaijnqbkf.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFiemNhYmlxZGttZmFpam5xYmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzMjk4MzUsImV4cCI6MjA4MzkwNTgzNX0.NalTPs5F_wGzSZg9A0kY8VW7FRzhAbQ4VhbldwwJvO0';
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const loginForm = document.getElementById('loginForm');
+        
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            const { data, error } = await _supabase.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                errorMsg.innerText = error.message;
+                errorMsg.classList.remove('hidden');
+            } else {
+                // Login successful - Send to Admin Dashboard
+                window.location.href = 'admin.html';
+            }
+        });
+    </script>
+</body>
+</html>
